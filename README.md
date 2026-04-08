@@ -20,13 +20,12 @@ EmergeX_installation is the official installation and documentation framework fo
 
 ## Getting Started
 
-To get started with EmergeX, please refer to the documentation in the `apps/docs` directory or visit the official site.
+To get started with EmergeX, please refer to the documentation in the `pages` directory or run the site locally.
 
 ### Documentation Site
-The documentation site is built using Nextra and can be found in `apps/docs`.
+The documentation site is built using Nextra and is located at the root of this repository.
 
 ```bash
-cd apps/docs
 npm install
 npm run dev
 ```
