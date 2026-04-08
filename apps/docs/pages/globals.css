@@ -1,0 +1,127 @@
+/* ========================================= */
+/* 8GENT / EMERGEX PRECISE UI REPLICATION     */
+/* ========================================= */
+
+/* 1. Reset & Core Base */
+html[class~="dark"], .dark {
+  --nextra-bg: 0, 0, 0;
+  --nextra-primary-hue: 200;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: #000000 !important;
+  color: #eeeeee;
+  font-size: 14px !important;
+}
+
+/* 2. Hide Top Navbar */
+nav.nx-sticky {
+  background-color: transparent !important;
+  border-bottom: none !important;
+  backdrop-filter: none !important;
+  height: 0 !important;
+  z-index: 50 !important;
+}
+
+/* Hide all children of nav EXCEPT the search and logo containers we'll lift */
+nav.nx-sticky > div > div:not(:has(.nx-logo)):not(:has(.nextra-search)) {
+  display: none !important;
+}
+
+/* 3. Sidebar Container Styling */
+aside.nx-sidebar {
+  background-color: #000000 !important;
+  border-right: 1px solid #111111 !important;
+  padding-top: 1.5rem !important;
+}
+
+/* 4. Lifting Logo & Search to Sidebar */
+/* We reposition them relative to the screen to simulate being in the sidebar */
+
+/* Branding / Logo */
+.site-logo {
+  font-weight: 8s00;
+  font-size: 15px;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Positioning the Logo wrapper */
+nav.nx-sticky .nx-logo {
+  position: fixed !important;
+  top: 1.25rem !important;
+  left: 1.25rem !important;
+  z-index: 100 !important;
+  height: auto !important;
+  padding: 0 !important;
+}
+
+/* Positioning the Search bar wrapper */
+nav.nx-sticky .nextra-search {
+  position: fixed !important;
+  top: 3.5rem !important;
+  left: 1rem !important;
+  width: 256px !important; /* Standard sidebar width approx */
+  z-index: 100 !important;
+}
+
+/* Search Input Aesthetics (100% Match) */
+.nextra-search input {
+  background-color: #09090b !important;
+  border: 1px solid #18181b !important;
+  border-radius: 6px !important;
+  font-size: 13px !important;
+  height: 36px !important;
+  padding-left: 2.5rem !important;
+  color: #a1a1aa !important;
+}
+
+/* Ensure the search icon is positioned correctly inside the input */
+.nextra-search svg {
+  left: 0.75rem !important;
+  opacity: 0.5 !important;
+}
+
+/* 5. Main Content Area Adjustment */
+main {
+  background-color: #000000 !important;
+  padding-top: 2rem !important; /* Offset for missing header */
+}
+
+/* 6. Navigation items in sidebar */
+.nx-sidebar a {
+  font-size: 13px !important;
+  color: #888888 !important;
+  border-radius: 6px !important;
+  margin: 2px 0;
+}
+
+.nx-sidebar a[aria-current="page"] {
+  background-color: #111111 !important;
+  color: #ffffff !important;
+}
+
+/* Add padding to the top of navigation list to make room for fixed logo/search */
+.nx-sidebar nav {
+  margin-top: 6rem !important;
+  background-color: transparent !important;
+  border: none !important;
+}
+
+/* 7. Typography & TOC Match for EmergeX */
+h1 { font-size: 32px !important; font-weight: 700 !important; margin-bottom: 24px !important; letter-spacing: -0.02em !important; }
+h2 { font-size: 22px !important; font-weight: 600 !important; margin-top: 40px !important; border-bottom: 1px solid #111111; padding-bottom: 12px !important; }
+
+.nextra-toc {
+  border-left: 1px solid #111111 !important;
+}
+
+/* 8. Code blocks consistency */
+div[data-rehype-pretty-code-fragment] {
+  background-color: #050505 !important;
+  border: 1px solid #111111 !important;
+  border-radius: 8px !important;
+}

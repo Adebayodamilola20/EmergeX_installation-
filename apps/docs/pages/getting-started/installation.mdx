@@ -1,0 +1,85 @@
+# Install EmergeX
+
+```bash
+npm install -g @podjamz/emergex-code
+emergex
+```
+
+That's it. Two commands. EmergeX will guide you through Ollama setup on first launch if needed.
+
+Three binary aliases are installed: `emergex`, `emergex-code`, and `e` (shortcut).
+
+## Prerequisites (automatic)
+
+EmergeX uses Ollama for local LLM inference. If you don't have it, the first-run setup will walk you through it. To install manually:
+
+### Ollama
+
+Download from [ollama.ai](https://ollama.ai) or install via Homebrew on macOS:
+
+```bash
+brew install ollama
+ollama serve
+```
+
+### Pull a Model
+
+```bash
+# Recommended starting model
+ollama pull qwen3.5
+
+# Alternative: good benchmark diversity
+ollama pull devstral:latest
+
+# Alternative: larger, stronger reasoning
+ollama pull qwen3:14b
+```
+
+## Verify Installation
+
+```bash
+emergex
+```
+
+You should see the EmergeX TUI appear with its splash animation. If Ollama is not running, EmergeX will show a connection error in the status bar.
+
+## Install from Source (Contributors)
+
+```bash
+git clone https://github.com/PodJamz/emergex-code.git
+cd emergex-code
+bun install
+bun run tui
+```
+
+## Troubleshooting
+
+### Ollama connection refused
+
+Make sure the Ollama service is running:
+
+```bash
+ollama serve
+```
+
+By default, Ollama listens on `http://localhost:11434`. If you have changed the port, update your EmergeX configuration accordingly.
+
+### Model not found
+
+If EmergeX reports a missing model, pull it explicitly:
+
+```bash
+ollama pull qwen3.5
+```
+
+### Permission denied on EmergeX command
+
+Ensure the symlink target is executable:
+
+```bash
+chmod +x ~/.local/bin/emergex
+```
+
+## Next Steps
+
+Head to the **Quick Start** guide to run your first coding session.
